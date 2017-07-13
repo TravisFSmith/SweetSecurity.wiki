@@ -44,6 +44,10 @@
 **Log Field**: resp_h --> **geoip Field**: geoip_dst
 
 ### translate
+The translate plugin is a community maintained plugin. As such, it does not ship with the default Logstash installation and must be installed manually.  The installer will do this for you, however to manually install (for documentation purposes), the command is:
+
+    sudo /usr/share/logstash/bin/logstash-plugin install logstash-filter-translate
+
 **Log Fields** orig_h, resp_h --> **Destination Fields**: tor_ip, malicious_ip
 
 #### Malicious IP Translation
@@ -78,3 +82,13 @@ Logstash will write to Elasticsearch over authenticated port 9201, even if every
     ssl_certificate_verification => false
 
 Apache is configured to create a self signed certificate. If you choose to replace this with a certifacate signed by a trusted authority, change `ssl_certificate_verification` to true.
+
+## Raspberry Pi Customization
+In order to properly run Logstash on the ARM architecture of Raspberry Pi, you need to update the JFFI module with one which supports ARM.  This is done automatically but the installer by cloning the https://github.com/jnr/jffi repository. To manually do this (for documentation purposes), follow these steps:
+
+    git clone https://github.com/jnr/jffi
+    cd jffi/
+    sudo ant jar
+    cp build/jni/libjffi-1.2.so /usr/share/logstash/vendor/jruby/lib/jni/arm-Linux/libjffi-1.2.so
+    cd /usr/share/logstash/vendor/jruby/lib
+    sudo zip -g jruby-complete-1.7.11.jar jni/arm-Linux/libjffi-1.2.so
