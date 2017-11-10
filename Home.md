@@ -1,7 +1,7 @@
 # Getting Sweet Security
 Either download the Github repository manually, or clone the repo with the following command:
 
-`$ git clone https://github.com/travisfsmith/sweetsecurity`
+`$ git clone --depth=1 https://github.com/travisfsmith/sweetsecurity`
 
 # Prerequisites
 Most of the dependencies will be installed during installation. However you will need to make sure these are followed before trying to install the code.
