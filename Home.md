@@ -33,7 +33,6 @@ Note: Debian requires a few unique steps to get Java 1.8 installed.  TecAdmin ha
 
 All other packages will be installed during Sweet Security installation. Below are the list of system packages installed by the installer: 
 * curl
-* curl
 * cmake
 * g++
 * flex
