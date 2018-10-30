@@ -40,4 +40,5 @@ Any logs gathered from /opt/nsm/bro/logs/current/files.log will be analyzed and 
 
 This logic is intended to be a template for users to integrate other threat intel providers for things such as IP's, URL's, and file hashes. 
 
+## Troubleshooting
 * SweetSecurity_Server service does not start when using the 2017-07-05-raspbian-jessie image.  The urllib3 module needs to be downgraded to 1.23 "pip install urllib3==1.23"
