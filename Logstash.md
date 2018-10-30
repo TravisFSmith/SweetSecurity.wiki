@@ -92,3 +92,6 @@ In order to properly run Logstash on the ARM architecture of Raspberry Pi, you n
     cp build/jni/libjffi-1.2.so /usr/share/logstash/vendor/jruby/lib/jni/arm-Linux/libjffi-1.2.so
     cd /usr/share/logstash/vendor/jruby/lib
     sudo zip -g jruby-complete-1.7.11.jar jni/arm-Linux/libjffi-1.2.so
+
+## Troubleshooting
+The installed version of Logstash is missing the email plugin which may prevent it from starting.  Install with "/usr/share/logstash/bin/logstash-plugin install logstash-output-email"
