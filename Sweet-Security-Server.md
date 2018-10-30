@@ -39,3 +39,5 @@ If the defaultLogRetention value is set to 7, and today is July 26th, the follow
 Any logs gathered from /opt/nsm/bro/logs/current/files.log will be analyzed and sent to the filecheck.io API (if configured). The response is then stored in the filecheckscore field for that log.  If the file is considered to be malicious, it will send an alert to the user (if configured). 
 
 This logic is intended to be a template for users to integrate other threat intel providers for things such as IP's, URL's, and file hashes. 
+
+* SweetSecurity_Server service does not start when using the 2017-07-05-raspbian-jessie image.  The urllib3 module needs to be downgraded to 1.23 "pip install urllib3==1.23"
